@@ -1,42 +1,350 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
 html, body {
     width: 100%;
     height: 100%;
     margin: 0;
     padding: 0;
     font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+    color: #f9fafb;
 }
 
-header{
-    width: 100%;
-    height: 100px;
-    background-color: #333;
-    color: #fff;
+body{
     display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    line-height: 50px;
-}
-
-main{
-    display: flex;
+    align-items: stretch;
     justify-content: center;
+}
+
+.app-shell{
+    flex: 1;
+    max-width: 960px;
+    margin: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.app-header{
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark{
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #022c22;
+}
+
+.brand-text{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-title{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.brand-subtitle{
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.app-main{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-card{
+    width: 100%;
+    padding: 28px 24px;
+    border-radius: 24px;
+    background: radial-gradient(circle at top left, rgba(34,197,94,0.25), transparent 55%),
+                radial-gradient(circle at top right, rgba(56,189,248,0.25), transparent 55%),
+                rgba(15,23,42,0.9);
+    border: 1px solid rgba(148,163,184,0.35);
+    box-shadow: 0 24px 60px rgba(15,23,42,0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-title{
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.hero-description{
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e5e7eb;
+    max-width: 520px;
+}
+
+.hero-accent{
+    font-weight: 600;
+    color: #bbf7d0;
+}
+
+.form-layout{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.input-tile{
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: radial-gradient(circle at top, rgba(15,23,42,0.9), rgba(15,23,42,0.8));
+    border: 1px solid rgba(148,163,184,0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Подсветка ВНЕШНЕЙ рамки тайла, когда внутри есть фокус */
+.input-tile-color:focus-within{
+    border-color: rgba(34,197,94,0.9);
+    box-shadow: 0 0 0 1px rgba(34,197,94,0.4);
+}
+
+.input-tile-bw:focus-within{
+    border-color: rgba(148,163,184,0.95);
+    box-shadow: 0 0 0 1px rgba(148,163,184,0.35);
+}
+
+.input-label{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+}
+
+.input-hint{
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.hero-actions{
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.hint{
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* --- адаптация формы под разные экраны --- */
+@media (max-width: 768px){
+    html, body{
+        overflow-x: hidden;
+        height: 100%;
+    }
+
+    body{
+        display: flex;
+        align-items: stretch;
+    }
+
+    .app-shell{
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 10px 14px 10px 14px;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    .app-header{
+        flex-shrink: 0;
+        padding-bottom: 4px;
+    }
+
+    .brand-mark{
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .app-main{
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hero-card{
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 14px 18px;
+        gap: 12px;
+        box-shadow: 0 12px 30px rgba(15,23,42,0.5);
+    }
+
+    .hero-title{
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .hero-description{
+        font-size: 13px;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    .form-layout{
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 12px;
+    }
+
+    .input-tile{
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 11px 13px;
+        gap: 7px;
+    }
+
+    .input-label{
+        font-size: 11px;
+    }
+
+    .input-hint{
+        font-size: 10px;
+    }
+
+    input[type="number"]{
+        height: 38px;
+        font-size: 17px;
+        padding: 7px 11px;
+    }
+
+    .hero-actions{
+        align-items: stretch;
+        margin-top: 12px;
+        gap: 7px;
+    }
+
+    .copy{
+        width: 100%;
+        text-align: center;
+        padding: 11px 22px;
+        font-size: 15px;
+    }
+
+    .hint{
+        font-size: 11px;
+        margin: 0;
+    }
+
+    footer.app-footer{
+        flex-shrink: 0;
+        padding: 8px 0 4px 0;
+        font-size: 11px;
+    }
+
+    .popup-content{
+        max-width: 96vw;
+        width: 96vw;
+        max-height: 92vh;
+        padding: 10px;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 480px){
+    .brand-title{
+        font-size: 16px;
+    }
+
+    .brand-subtitle{
+        font-size: 12px;
+    }
+
+    .hero-card{
+        padding: 16px 14px 18px 14px;
+        gap: 12px;
+    }
+
+    .hero-title{
+        font-size: 18px;
+    }
+
+    .form-layout{
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .copy{
+        padding: 10px 20px;
+        font-size: 14px;
+    }
 }
 
 .main-frame{
-    padding-top: 50px;
-    padding-left: 80px;
-    transform: scale(0.8);
-    width: 1700px;
-    height: 900px;
+    padding-top: 60px;
+    padding-left: 90px;
+    padding-right: 60px;
+    width: 2000px;
+    height: 1250px;
     display: flex;
     flex-direction: column;
-    gap: 60px;
+    gap: 70px;
     background: url('../source/background.png');
     background-repeat: no-repeat;
     background-size: cover;
+    /* уводим элемент за пределы экрана, чтобы пользователь его не видел,
+       но он оставался видимым для html2canvas */
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+}
+
+/* Явно фиксируем стили текста для скрытого макета,
+   чтобы он не наследовал светлые цвета из общего тёмного оформления */
+.main-frame,
+.main-frame *{
+    color: #000000;
 }
 
 .up-side{
@@ -55,90 +363,82 @@ main{
 }
 
 .printer{
-    width: 750px;
+    width: 820px;
+    height: auto;
 }
 
 .total{
     display: flex;
     flex-direction: row;
-    gap: 84px;
-    font-size: 48px;
+    gap: 95px;
+    font-size: 50px;
 }
 
 .column > .title{
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 200;
-    margin-bottom: 62px;
+    margin-bottom: 68px;
 }
 
 .column > .item{
-    font-size: 48px;
-    margin-bottom: 81px;
+    font-size: 52px;
+    margin-bottom: 88px;
     font-weight: 700;
 }
 
 .card-number{
-    font-size: 40px;
+    font-size: 44px;
     font-weight: 700;
 }
 
 .down-side{
     display: flex;
     flex-direction: column;
-    margin-top: -130px;
-    gap: 50px;
-    font-size: 40px;
+    margin-top: -140px;
+    gap: 55px;
+    font-size: 44px;
     font-weight: 400;
 }
 
 .description{
     width: 60%;
     font-weight: 200;
+    line-height: 1.4;
 }
 
 .location{
-    font-size: 48px;
+    font-size: 52px;
     font-weight: 700;
 } 
 
+
 .copy{
-    background: black;
-    padding: 5px 35px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    padding: 10px 32px;
     text-align: center;
-    color: #fff;
-    border-radius: 10px;
+    color: #022c22;
+    border-radius: 999px;
     cursor: pointer;
     transition: all 0.3s ease-in-out;
+    font-size: 15px;
+    border: none;
 }
 
 .copy:hover{
-    background: white;
-    color: black;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(34,197,94,0.4);
 }
 
-footer{
-    width: 100%;
-    height: 100px;
-    background-color: #333;
-    color: #fff;
+footer.app-footer{
+    margin-top: 8px;
+    padding: 12px 4px 0 4px;
+    border-top: 1px solid rgba(148,163,184,0.3);
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
-}
-
-.inputs{
-    border-radius: 8px;
-    padding: 0px 10px;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-}
-
-.inputs > div{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 5px;
+    font-size: 12px;
+    color: #9ca3af;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
@@ -153,31 +453,31 @@ input[type="number"]:focus::placeholder {
 
 input[type="number"]{
     text-align: center;
-    border: none;
-    border-bottom: 2px solid #6b6b6b;
+    border: 1px solid rgba(148,163,184,0.6);
     outline: 0;
-    font-size: 17px;
-    color: #fff;
-    padding: 7px 0;
-    background: transparent;
-    transition: border-color 0.2s;
-    width: 50px;
-    height: 30px;
-    padding: 0px 0px;
-    transition: all 0.3s ease-in-out;
+    font-size: 18px;
+    color: #e5e7eb;
+    padding: 8px 12px;
+    background: rgba(15,23,42,0.9);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
 }
 
 .colorInput{
-    border-image: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #9400D3) 2 !important;
-    border-image-slice: 1;
+    border-color: rgba(148,163,184,0.8);
 }
 
 .colorInput:focus{
-    border-image: linear-gradient(180deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #9400D3) 2 !important;
+    border-color: rgba(34,197,94,0.9);
+    box-shadow: 0 0 0 1px rgba(34,197,94,0.5);
 }
 
 .b_wInput:focus{
-    border-color: #fff;
+    border-color: rgba(148,163,184,1);
 }
 
 .popup{
@@ -198,12 +498,18 @@ input[type="number"]{
 }
 
 .popup-content{
-    background-color: #fff;
+    background: radial-gradient(circle at top left, rgba(34,197,94,0.15), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(56,189,248,0.15), transparent 60%),
+                rgba(15,23,42,0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(148,163,184,0.3);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
     transform: scale(0);
     opacity: 0;
     transition: transform 0.2s ease-in-out, opacity 0.1s ease-in-out;
-    padding: 100px;
-    border-radius: 8px;
+    padding: 60px;
+    border-radius: 24px;
+    max-width: 600px;
 }
 
 .success-checkmark {
@@ -219,7 +525,8 @@ input[type="number"]{
     position: relative;
     border-radius: 50%;
     box-sizing: content-box;
-    border: 4px solid #4CAF50;
+    border: 4px solid #22c55e;
+    background: rgba(34,197,94,0.1);
 }
 
 .success-checkmark .check-icon::before {
@@ -231,7 +538,7 @@ input[type="number"]{
     content: '';
     height: 100px;
     position: absolute;
-    background: #FFFFFF;
+    background: rgba(15,23,42,0.95);
     transform: rotate(-45deg);
 }
 
@@ -245,13 +552,13 @@ input[type="number"]{
     content: '';
     height: 100px;
     position: absolute;
-    background: #FFFFFF;
+    background: rgba(15,23,42,0.95);
     transform: rotate(-45deg);
 }
 
 .success-checkmark .check-icon .icon-line {
     height: 5px;
-    background-color: #4CAF50;
+    background-color: #22c55e;
     display: block;
     border-radius: 2px;
     position: absolute;
@@ -283,7 +590,7 @@ input[type="number"]{
     border-radius: 50%;
     position: absolute;
     box-sizing: content-box;
-    border: 4px solid rgba(76, 175, 80, .5);
+    border: 4px solid rgba(34, 197, 94, 0.5);
 }
 
 .success-checkmark .check-icon .icon-fix {
@@ -294,7 +601,16 @@ input[type="number"]{
     height: 85px;
     position: absolute;
     transform: rotate(-45deg);
-    background-color: #FFFFFF;
+    background-color: rgba(15,23,42,0.95);
+}
+
+.success-checkmark .check-icon::before,
+.success-checkmark .check-icon::after,
+.success-checkmark .check-icon .icon-fix {
+    content: none;
+    width: 0;
+    height: 0;
+    background: transparent;
 }
 
 @keyframes rotate-circle {

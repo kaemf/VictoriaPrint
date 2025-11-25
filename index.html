@@ -8,60 +8,124 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
-    <header>
-        <div class="copy" onclick="captureAndCopyToClipboard()">Отримати</div>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-mark">VP</div>
+                <div class="brand-text">
+                    <div class="brand-title">Victoria`s Print</div>
+                    <div class="brand-subtitle">Швидкий розрахунок друку</div>
+                </div>
+            </div>
+        </header>
 
-        <div class="inputs">
-            <input class="colorInput" type="number" placeholder="0">
-            <input class="b_wInput" type="number" placeholder="0">
-        </div>
-    </header>
+        <main class="app-main">
+            <section class="hero-card">
+                <h1 class="hero-title">Створити чек для друку</h1>
+                <p class="hero-description">
+                    Введи кількість сторінок та натисни <span class="hero-accent">«Отримати»</span> — ми сформуємо готову картинку з підрахунком для клієнта.
+                </p>
 
-    <main>
-        <div class="main-frame" id="targetElement">
-            <div class="up-side">
-                <div class="total">
-                    <div class="type column">
-                        <div class="title">Тип</div>
-                        <div class="item">Колір</div>
-                        <div class="item">Ч/б</div>
+                <div class="form-layout">
+                    <div class="input-tile input-tile-color">
+                        <div class="input-label">Колір</div>
+                        <input
+                            id="colorInput"
+                            class="colorInput"
+                            type="number"
+                            inputmode="numeric"
+                            placeholder="0"
+                            min="0"
+                        >
+                        <div class="input-hint">6 грн / сторінка</div>
                     </div>
-
-                    <div class="source-price column">
-                        <div class="title">Вартість</div>
-                        <div class="item">6 грн</div>
-                        <div class="item">3 грн</div>
+                    <div class="input-tile input-tile-bw">
+                        <div class="input-label">Ч/Б ▶</div>
+                        <input
+                            id="bw1Input"
+                            class="bw1Input"
+                            type="number"
+                            inputmode="numeric"
+                            placeholder="0"
+                            min="0"
+                        >
+                        <div class="input-hint">3 грн / сторінка</div>
                     </div>
-
-                    <div class="count column">
-                        <div class="title">Кількість</div>
-                        <div class="item color">0</div>
-                        <div class="item black">0</div>
-                        <div class="item total-value">0</div>
-                    </div>
-
-                    <div class="total-price column">
-                        <div class="title">Всього</div>
-                        <div class="item color">0 грн</div>
-                        <div class="item black">0 грн</div>
-                        <div class="item total-value">0 грн</div>
+                    <div class="input-tile input-tile-bw">
+                        <div class="input-label">Ч/Б ◀▶</div>
+                        <input
+                            id="bw2Input"
+                            class="bw2Input"
+                            type="number"
+                            inputmode="numeric"
+                            placeholder="0"
+                            min="0"
+                        >
+                        <div class="input-hint">4 грн / сторінка</div>
                     </div>
                 </div>
-                <img src="./base/source/printer.png" alt="" class="printer">
-            </div>
-            
-            <div class="down-side">
-                <div class="card-number">💳 4441111130532686</div>
-                <div class="description">Якщо можна, будь ласочка на карту, мені так зручніше 🫶 Якщо ні 🙁 то готівкою теж приймаю🙃</div>
-                <div class="location">9-й поверх, ліве, 145 ✅</div>
-            </div>
-        </div>
-    </main>
 
-    <footer>
-        <div class="developer"></div>
-        <div class="customer">Victoria Melnychenko</div>
-    </footer>
+                <div class="hero-actions">
+                    <button class="copy" type="button" onclick="captureAndCopyToClipboard()">
+                        Отримати
+                    </button>
+                    <p class="hint">
+                        Картинка з підрахунком автоматично копіюється в буфер обміну, якщо працюєте з ПК.<br>
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="developer"></div>
+            <div class="customer">Victoria Melnychenko</div>
+        </footer>
+    </div>
+
+    <!-- Скрытый макет для генерации картинки -->
+    <div class="main-frame" id="targetElement">
+        <div class="up-side">
+            <div class="total">
+                <div class="type column">
+                    <div class="title">Тип</div>
+                    <div class="item">Колір</div>
+                    <div class="item">Ч/Б ▶</div>
+                    <div class="item">Ч/Б ◀▶</div>
+                </div>
+
+                <div class="source-price column">
+                    <div class="title">Вартість</div>
+                    <div class="item">6 грн</div>
+                    <div class="item">3 грн</div>
+                    <div class="item">4 грн</div>
+                </div>
+
+                <div class="count column">
+                    <div class="title">Кількість</div>
+                    <div class="item color">0</div>
+                    <div class="item bw1">0</div>
+                    <div class="item bw2">0</div>
+                    <div class="item total-value">0</div>
+                </div>
+
+                <div class="total-price column">
+                    <div class="title">Всього</div>
+                    <div class="item color">0 грн</div>
+                    <div class="item bw1">0 грн</div>
+                    <div class="item bw2">0 грн</div>
+                    <div class="item total-value">0 грн</div>
+                </div>
+            </div>
+            <img src="./base/source/printer.png" alt="" class="printer">
+        </div>
+        
+        <div class="down-side">
+            <div class="card-number">💳 4441111130532686</div>
+            <div class="description">Якщо можна, будь ласочка на карту, мені так зручніше 🫶 Якщо ні 🙁 то готівкою теж приймаю🙃 <br>Двосторонній ч/б друк — це більше чорного, але менше витрат 💸</div>
+            <div class="location">9-й поверх, ліве, 145 ✅</div>
+            <div class="benefit-note">Ч/Б ◀▶ — вигідніша, ніж двічі друкувати окремо. 💸</div>
+        </div>
+    </div>
 
     <div class="popup">
         <div class="popup-content">
@@ -80,6 +144,5 @@
     <script src="./base/assets/clipboards.js"></script>
     <script src="./base/assets/calc.js"></script>
     <script src="./base/assets/setdev.js"></script>
-    <script src="./base/assets/reactive.js"></script>
 </body>
 </html>

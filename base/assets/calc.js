@@ -1,25 +1,25 @@
-colorInput.addEventListener("input", () => {
-    const color = parseInt(colorInput.value) || 0,
-        black = parseInt(b_wInput.value) || 0;
+function updateTotals() {
+    const color = parseInt(colorInput.value) || 0;
+    const bw1 = parseInt(bw1Input.value) || 0;
+    const bw2 = parseInt(bw2Input.value) || 0;
 
-    const out = color * multipliers.color,
-        total = (color * multipliers.color) + (black * multipliers.b_w);
+    const colorTotal = color * multipliers.color;
+    const bw1Total = bw1 * multipliers.bw1;
+    const bw2Total = bw2 * multipliers.bw2;
+    const grandTotal = colorTotal + bw1Total + bw2Total;
+    const totalCount = color + bw1 + bw2;
 
     document.querySelector('.count > .color').textContent = color;
-    document.querySelector('.count > .total-value').textContent = color + black;
-    document.querySelector(".total-price > .color").textContent = `${out} грн`;
-    document.querySelector(".total-price > .total-value").textContent = `${total} грн`;
-})
+    document.querySelector('.count > .bw1').textContent = bw1;
+    document.querySelector('.count > .bw2').textContent = bw2;
+    document.querySelector('.count > .total-value').textContent = totalCount;
 
-b_wInput.addEventListener("input", () => {
-    const color = parseInt(colorInput.value) || 0,
-        black = parseInt(b_wInput.value) || 0;
+    document.querySelector(".total-price > .color").textContent = `${colorTotal} грн`;
+    document.querySelector(".total-price > .bw1").textContent = `${bw1Total} грн`;
+    document.querySelector(".total-price > .bw2").textContent = `${bw2Total} грн`;
+    document.querySelector(".total-price > .total-value").textContent = `${grandTotal} грн`;
+}
 
-    const out = black * multipliers.b_w,
-        total = (color * multipliers.color) + (black * multipliers.b_w);
-
-    document.querySelector('.count > .black').textContent = black;
-    document.querySelector('.count > .total-value').textContent = color + black;
-    document.querySelector(".total-price > .black").textContent = `${out} грн`;
-    document.querySelector(".total-price > .total-value").textContent = `${total} грн`;
-})
+colorInput.addEventListener("input", updateTotals);
+bw1Input.addEventListener("input", updateTotals);
+bw2Input.addEventListener("input", updateTotals);
