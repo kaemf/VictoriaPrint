@@ -168,6 +168,14 @@ body{
     color: #9ca3af;
 }
 
+.hint-desktop{
+    display: block;
+}
+
+.hint-mobile{
+    display: none;
+}
+
 /* --- адаптация формы под разные экраны --- */
 @media (max-width: 768px){
     html, body{
@@ -287,12 +295,28 @@ body{
         max-width: 96vw;
         width: 96vw;
         max-height: 92vh;
-        padding: 10px;
+        padding: 20px !important;
         overflow-y: auto;
     }
 }
 
 @media (max-width: 480px){
+    .hint-desktop{
+        display: none;
+    }
+
+    .hint-mobile{
+        display: block;
+    }
+
+    .popup-content{
+        max-width: 96vw;
+        width: 96vw;
+        max-height: 92vh;
+        padding: 20px !important;
+        overflow-y: auto;
+    }
+    
     .brand-title{
         font-size: 16px;
     }
@@ -512,6 +536,11 @@ input[type="number"]{
     max-width: 600px;
 }
 
+.popup-content.is-visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
 .success-checkmark {
     display: none;
     width: 88px;
@@ -607,10 +636,7 @@ input[type="number"]{
 .success-checkmark .check-icon::before,
 .success-checkmark .check-icon::after,
 .success-checkmark .check-icon .icon-fix {
-    content: none;
-    width: 0;
-    height: 0;
-    background: transparent;
+    display: none;
 }
 
 @keyframes rotate-circle {
