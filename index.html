@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Victoria`s Print Layout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Victoria`s Print — швидкий розрахунок друку</title>
+
+    <!-- OpenGraph для прев'ю в Telegram / соцмережах -->
+    <!-- TODO: створити власне og-preview.png 1200x630 (бренд VP + слоган), поки fallback на printer.png -->
+    <meta property="og:title" content="Victoria`s Print — чек до сплати">
+    <meta property="og:description" content="Відкрий, перевір суму, сплати в один тап.">
+    <meta property="og:image" content="./base/source/printer.png">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0f172a">
+
     <link rel="stylesheet" href="./base/assets/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
-    <div class="app-shell">
+    <!-- ====== РЕЖИМ КАЛЬКУЛЯТОРА (для Вікторії) ====== -->
+    <div class="app-shell" id="editorView">
         <header class="app-header">
             <div class="brand">
                 <div class="brand-mark">VP</div>
@@ -23,55 +33,57 @@
             <section class="hero-card">
                 <h1 class="hero-title">Створити чек для друку</h1>
                 <p class="hero-description">
-                    Введіть кількість сторінок та натисни <span class="hero-accent">«Отримати»</span> — ми сформуємо готову картинку з підрахунком для клієнта.
+                    Введи кількість сторінок — згенеруємо посилання, де клієнт відкриє чек і одразу зможе оплатити.
                 </p>
 
                 <div class="form-layout">
                     <div class="input-tile input-tile-color">
                         <div class="input-label">Колір</div>
-                        <input
-                            id="colorInput"
-                            class="colorInput"
-                            type="number"
-                            inputmode="numeric"
-                            placeholder="0"
-                            min="0"
-                        >
+                        <input id="colorInput" class="colorInput" type="number" inputmode="numeric" placeholder="0" min="0">
                         <div class="input-hint">6 грн / сторінка</div>
                     </div>
                     <div class="input-tile input-tile-bw">
-                        <div class="input-label">Ч/Б ▶</div>
-                        <input
-                            id="bw1Input"
-                            class="bw1Input"
-                            type="number"
-                            inputmode="numeric"
-                            placeholder="0"
-                            min="0"
-                        >
+                        <div class="input-label">Ч/Б одностор. ▶</div>
+                        <input id="bw1Input" class="bw1Input" type="number" inputmode="numeric" placeholder="0" min="0">
                         <div class="input-hint">3 грн / сторінка</div>
                     </div>
                     <div class="input-tile input-tile-bw">
-                        <div class="input-label">Ч/Б ◀▶</div>
-                        <input
-                            id="bw2Input"
-                            class="bw2Input"
-                            type="number"
-                            inputmode="numeric"
-                            placeholder="0"
-                            min="0"
-                        >
+                        <div class="input-label">Ч/Б двостор. ◀▶</div>
+                        <input id="bw2Input" class="bw2Input" type="number" inputmode="numeric" placeholder="0" min="0">
                         <div class="input-hint">4 грн / лист</div>
                     </div>
                 </div>
 
+                <!-- Живий підсумок -->
+                <div class="live-total" id="liveTotal">
+                    <div class="live-total-row">
+                        <span class="live-total-label">Всього сторінок</span>
+                        <span class="live-total-value" id="liveCount">0</span>
+                    </div>
+                    <div class="live-total-row live-total-sum">
+                        <span class="live-total-label">До сплати</span>
+                        <span class="live-total-value" id="liveSum">0 грн</span>
+                    </div>
+                </div>
+
                 <div class="hero-actions">
-                    <button class="copy" type="button" onclick="captureAndCopyToClipboard()">
-                        Отримати
-                    </button>
+                    <div class="actions-row">
+                        <button class="btn-primary" id="generateBtn" type="button">
+                            Скопіювати посилання
+                        </button>
+                        <button class="btn-secondary" id="previewBtn" type="button">
+                            Прев'ю
+                        </button>
+                        <button class="btn-secondary" id="imageBtn" type="button">
+                            Картинка
+                        </button>
+                        <button class="btn-ghost" id="clearBtn" type="button">
+                            Скинути
+                        </button>
+                    </div>
                     <p class="hint">
-                        <span class="hint-desktop">Картинка з підрахунком автоматично копіюється в буфер обміну.</span>
-                        <span class="hint-mobile">На телефоні з’явиться картинка, утримай її й обери «Зберегти».</span>
+                        <span class="hint-desktop">Посилання потрапляє в буфер — пастни в чат клієнту.</span>
+                        <span class="hint-mobile">Натисни «Поділитись» — обере чат для відправки.</span>
                     </p>
                 </div>
             </section>
@@ -79,52 +91,161 @@
 
         <footer class="app-footer">
             <div class="developer"></div>
-            <div class="customer">Victoria Melnychenko</div>
+            <div class="footer-meta">Victoria Melnychenko</div>
         </footer>
     </div>
 
-    <!-- Скрытый макет для генерации картинки -->
-    <div class="main-frame" id="targetElement">
-        <div class="up-side">
-            <div class="total">
-                <div class="type column">
-                    <div class="title">Тип</div>
-                    <div class="item">Колір</div>
-                    <div class="item">Ч/Б ▶</div>
-                    <div class="item">Ч/Б ◀▶</div>
-                </div>
-
-                <div class="source-price column">
-                    <div class="title">Вартість</div>
-                    <div class="item">6 грн</div>
-                    <div class="item">3 грн</div>
-                    <div class="item">4 грн</div>
-                </div>
-
-                <div class="count column">
-                    <div class="title">Кількість</div>
-                    <div class="item color">0</div>
-                    <div class="item bw1">0</div>
-                    <div class="item bw2">0</div>
-                    <div class="item total-value">0</div>
-                </div>
-
-                <div class="total-price column">
-                    <div class="title">Всього</div>
-                    <div class="item color">0 грн</div>
-                    <div class="item bw1">0 грн</div>
-                    <div class="item bw2">0 грн</div>
-                    <div class="item total-value">0 грн</div>
+    <!-- ====== РЕЖИМ ЧЕКА (для клієнта, ?t=... ) ====== -->
+    <div class="app-shell receipt-shell" id="receiptView" hidden>
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-mark">VP</div>
+                <div class="brand-text">
+                    <div class="brand-title">Victoria`s Print</div>
+                    <div class="brand-subtitle" id="receiptDateTitle">Чек до сплати</div>
                 </div>
             </div>
-            <img src="./base/source/printer.png" alt="" class="printer">
+        </header>
+
+        <main class="app-main">
+            <section class="receipt-card">
+                <div class="receipt-meta-row">
+                    <span class="receipt-number" id="receiptNumber">№ —</span>
+                    <span class="receipt-date" id="receiptDate">—</span>
+                </div>
+
+                <div class="receipt-rows" id="receiptRows"></div>
+
+                <div class="receipt-total-block">
+                    <div class="receipt-total-label">До сплати</div>
+                    <div class="receipt-total-sum" id="receiptTotal">0 грн</div>
+                </div>
+
+                <div class="pay-block" id="payBlock">
+                    <button class="btn-primary btn-pay" id="payBtn" type="button">
+                        Оплатити <span id="payAmount">0 грн</span>
+                    </button>
+                </div>
+
+                <div class="cash-only-block" id="cashOnlyBlock" hidden>
+                    <div class="cash-only-title">Сума менша за 10 грн</div>
+                    <p class="cash-only-text">Mono-банка не приймає переказів менше 10 грн, але можна на картку напряму або готівкою при отриманні 🙃</p>
+
+                    <div class="card-pay-block">
+                        <div class="card-number-display" id="cardNumberDisplay">💳 —</div>
+                        <button class="btn-secondary btn-copy-card" id="copyCardBtn" type="button">
+                            <span class="copy-icon">⎘</span>
+                            <span class="copy-label">Скопіювати номер картки</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="receipt-note">
+                    <p>Якщо можна — будь ласочка на карту, мені так зручніше 🫶</p>
+                    <p>Або готівкою при отриманні 🙃</p>
+                    <p class="receipt-location">📍 9-й поверх, ліве, 145</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="developer"></div>
+            <div class="footer-meta">Victoria Melnychenko</div>
+        </footer>
+    </div>
+
+    <!-- ====== РЕЖИМ-ЗАГЛУШКА (для випадкових візитерів) ====== -->
+    <div class="app-shell landing-shell" id="landingView" hidden>
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-mark">VP</div>
+                <div class="brand-text">
+                    <div class="brand-title">Victoria`s Print</div>
+                    <div class="brand-subtitle">Друк і копії</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="receipt-card landing-card">
+                <div class="landing-icon">📄</div>
+                <h1 class="hero-title">Тут має бути чек</h1>
+                <p class="hero-description">
+                    Цей сайт відкриває персональні посилання-чеки. Перевір, чи повністю скопіювалось посилання, яке тобі надіслали.
+                </p>
+                <p class="hero-description">
+                    Якщо посилання загубилось — попроси Вікторію надіслати нове 🫶
+                </p>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="developer"></div>
+            <div class="footer-meta">Victoria Melnychenko</div>
+        </footer>
+    </div>
+
+    <!-- ====== ПРИХОВАНИЙ МАКЕТ ДЛЯ html2canvas ====== -->
+    <div class="main-frame" id="targetElement">
+        <div class="frame-header">
+            <div class="frame-brand">
+                <div class="frame-brand-mark">VP</div>
+                <div class="frame-brand-text">
+                    <div class="frame-brand-name">Victoria`s Print</div>
+                    <div class="frame-brand-subtitle">Чек для друку</div>
+                </div>
+            </div>
+            <div class="frame-meta">
+                <span class="frame-number" id="frameNumber">№ 0001</span>
+                <span class="frame-date" id="frameDate">—</span>
+            </div>
         </div>
-        
-        <div class="down-side">
-            <div class="card-number">💳 4441111130532686</div>
-            <div class="description">Якщо можна, будь ласочка на карту, мені так зручніше 🫶 Якщо ні 🙁 то готівкою теж приймаю🙃 <br>Двосторонній ч/б друк — це більше чорного, але менше витрат 💸</div>
-            <div class="location">9-й поверх, ліве, 145 ✅</div>
-            <div class="benefit-note">Ч/Б ◀▶ — вигідніша, ніж двічі друкувати окремо. 💸</div>
+
+        <div class="frame-rows" id="frameRows"></div>
+
+        <div class="frame-total-block">
+            <div class="frame-total-label">До сплати</div>
+            <div class="frame-total-sum" id="frameTotal">0 грн</div>
+        </div>
+
+        <div class="frame-footer">
+            <div class="frame-card-row">
+                <span class="frame-card-icon">💳</span>
+                <span class="frame-card-number">4441 1111 3053 2686</span>
+            </div>
+            <div class="frame-desc">
+                Якщо можна — будь ласочка на карту, мені так зручніше 🫶<br>
+                Або готівкою теж приймаю 🙃. Двосторонній ч/б — вигідніше 💸
+            </div>
+            <div class="frame-location">📍 9-й поверх, ліве, 145</div>
+        </div>
+    </div>
+
+    <!-- ====== ПРЕВ'Ю МОДАЛКА (тільки для редактора) ====== -->
+    <div class="preview-modal" id="previewModal" hidden>
+        <div class="preview-modal-inner">
+            <div class="preview-modal-head">
+                <div>
+                    <div class="preview-modal-title">Прев'ю чека</div>
+                    <div class="preview-modal-sub">Так клієнт побачить його після переходу за посиланням</div>
+                </div>
+                <button class="preview-close" id="previewClose" type="button" aria-label="Закрити">×</button>
+            </div>
+
+            <div class="preview-tabs" role="tablist">
+                <button class="preview-tab is-active" data-tab="site" type="button" role="tab">Як на сайті</button>
+                <button class="preview-tab" data-tab="image" type="button" role="tab">Як картинка</button>
+            </div>
+
+            <div class="preview-body">
+                <div class="preview-pane" data-pane="site" id="previewSitePane"></div>
+                <div class="preview-pane" data-pane="image" id="previewImagePane" hidden></div>
+            </div>
+
+            <div class="preview-foot">
+                <button class="btn-primary" id="previewCopyLinkBtn" type="button">Скопіювати посилання</button>
+                <button class="btn-secondary" id="previewCopyImageBtn" type="button">Скопіювати картинку</button>
+            </div>
         </div>
     </div>
 
@@ -142,8 +263,8 @@
     </div>
 
     <script src="./base/assets/init.js"></script>
-    <script src="./base/assets/clipboards.js"></script>
     <script src="./base/assets/calc.js"></script>
+    <script src="./base/assets/clipboards.js"></script>
     <script src="./base/assets/setdev.js"></script>
 </body>
 </html>

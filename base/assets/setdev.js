@@ -1,1 +1,3 @@
-document.querySelector(".developer").textContent = `Yaroslav Volkivskyi | ${date.getFullYear()}`;
+document.querySelectorAll('.developer').forEach(el => {
+    el.textContent = `Yaroslav Volkivskyi | ${new Date().getFullYear()}`;
+});
